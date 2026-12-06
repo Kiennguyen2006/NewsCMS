@@ -1,57 +1,56 @@
-﻿@{
+@{
     ViewData["Title"] = "Đăng nhập";
 }
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+    :root {
+        --bg: #e6ecf5;
+        --light: #ffffff;
+        --dark: #c5cedb;
+        --neu-out: 8px 8px 18px var(--dark), -8px -8px 18px var(--light);
+        --neu-out-sm: 4px 4px 9px var(--dark), -4px -4px 9px var(--light);
+        --neu-in: inset 4px 4px 8px var(--dark), inset -4px -4px 8px var(--light);
+        --neu-in-sm: inset 2px 2px 5px var(--dark), inset -2px -2px 5px var(--light);
+        --border: rgba(255, 255, 255, 0.62);
+        --accent: #0284c7;
+        --accent-grad: linear-gradient(135deg, #0284c7, #2563eb);
+        --text: #1e293b;
+        --text-sub: #475569;
+        --text-muted: #64748b;
+    }
+
     * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
     }
 
+        *::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+    html,
     body {
-        font-family: 'Segoe UI', sans-serif;
+        font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
         min-height: 100vh;
-        background: #0f172a;
+        background: var(--bg) !important;
+        color: var(--text) !important;
         position: relative;
         overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
     }
 
-    .snowflake, .star-dust {
-        position: fixed;
-        top: -20px;
-        z-index: 99999;
-        user-select: none;
-        pointer-events: none;
-        animation: fall linear infinite;
-    }
-
-    .snowflake {
-        color: #93c5fd;
-        text-shadow: 0 0 6px rgba(147, 197, 253, 0.6);
-    }
-
+    .snowflake,
     .star-dust {
-        color: #38bdf8;
-        text-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
-        font-size: 11px;
-    }
-
-    @@keyframes fall {
-        0% {
-            transform: translateY(-20px) translateX(0) rotate(0deg);
-            opacity: 0.9;
-        }
-
-        50% {
-            transform: translateY(50vh) translateX(15px) rotate(180deg);
-            opacity: 0.5;
-        }
-
-        100% {
-            transform: translateY(105vh) translateX(-15px) rotate(360deg);
-            opacity: 0.1;
-        }
+        display: none !important;
     }
 
     .login-page {
@@ -62,158 +61,276 @@
         padding: 25px;
         position: relative;
         z-index: 2;
+        perspective: 1400px;
+        perspective-origin: 50% 50%;
+        background: radial-gradient(circle at 50% 48%, rgba(2, 132, 199, 0.08), transparent 62%);
     }
 
     .login-card {
         width: 100%;
         max-width: 430px;
         padding: 42px 38px;
-        background: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 22px;
-        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--neu-out);
         position: relative;
         z-index: 1;
-        animation: appear 0.8s ease forwards;
-        color: #f8fafc;
+        color: var(--text);
+        transform-style: preserve-3d;
+        overflow: hidden;
+        animation: holoProject3D 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
+
+        .login-card:hover {
+            transform: translateY(-3px) rotateX(1.5deg);
+            box-shadow: 12px 12px 24px var(--dark), -12px -12px 24px var(--light);
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -35%;
+            height: 35%;
+            background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.22), rgba(255, 255, 255, 0.72), transparent);
+            pointer-events: none;
+            z-index: 5;
+            animation: holoScanBeam 1.1s cubic-bezier(0.25, 1, 0.5, 1) 0.1s both;
+        }
+
+        .login-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.18);
+            pointer-events: none;
+            opacity: 0;
+            animation: holoEdgeFlash 1.1s ease-out both;
+        }
 
     .login-header {
         text-align: center;
-        margin-bottom: 32px;
+        margin-bottom: 30px;
+        animation: holoLayerPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
     }
 
     .login-logo {
-        width: 65px;
-        height: 65px;
+        width: 64px;
+        height: 64px;
         margin: 0 auto 18px;
         border-radius: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #1e3a8a, #2563eb);
-        color: white;
+        background: var(--accent-grad);
+        color: #ffffff;
         font-size: 27px;
-        font-weight: bold;
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        font-weight: 800;
+        box-shadow: 5px 5px 12px rgba(2, 132, 199, 0.3), -4px -4px 10px var(--light);
     }
 
     .login-header h2 {
-        color: #f8fafc;
-        font-size: 27px;
-        margin-bottom: 9px;
+        color: var(--text);
+        font-size: 26px;
+        margin-bottom: 8px;
         font-weight: 800;
+        letter-spacing: -0.4px;
     }
 
     .login-header p {
-        color: #94a3b8;
+        color: var(--text-sub);
         font-size: 14px;
     }
 
     .form-group {
-        margin-bottom: 22px;
+        margin-bottom: 20px;
+        animation: holoLayerPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
     }
 
         .form-group label {
             display: block;
-            color: #cbd5e1;
-            font-size: 14px;
+            color: var(--text-sub);
+            font-size: 13.5px;
             font-weight: 600;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
         }
 
-    /* Đồng bộ ô nhập liệu giống trang đăng ký */
     .input-box input {
         width: 100%;
-        height: 51px;
-        padding: 0 15px;
-        border: 1.5px solid #475569;
-        border-radius: 11px;
+        height: 50px;
+        padding: 0 16px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 12px;
         outline: none;
+        font-family: inherit;
         font-size: 14px;
-        color: #f8fafc;
-        background: #0f172a;
-        transition: all 0.3s ease;
+        color: var(--text);
+        background: var(--bg);
+        box-shadow: var(--neu-in);
+        transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
         .input-box input:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+            border-color: rgba(2, 132, 199, 0.45);
+            box-shadow: inset 5px 5px 10px var(--dark), inset -5px -5px 10px var(--light), 0 0 0 3px rgba(2, 132, 199, 0.14);
         }
 
         .input-box input::placeholder {
-            color: #64748b;
+            color: var(--text-muted);
         }
+
+    .forgot-password {
+        display: block;
+        text-align: right;
+        margin-top: -8px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        animation: holoLayerPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+    }
+
+        .forgot-password a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s ease;
+        }
+
+            .forgot-password a:hover {
+                opacity: 0.8;
+                text-decoration: underline;
+            }
 
     .login-button {
         width: 100%;
-        height: 51px;
+        height: 50px;
         border: none;
-        border-radius: 11px;
-        color: white;
-        font-size: 16px;
-        font-weight: 600;
+        border-radius: 12px;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 15.5px;
+        font-weight: 700;
         cursor: pointer;
-        background: linear-gradient(135deg, #1e3a8a, #2563eb);
-        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
-        transition: all 0.3s ease;
-        margin-top: 8px;
+        background: var(--accent-grad);
+        box-shadow: 4px 4px 12px rgba(2, 132, 199, 0.3), -3px -3px 8px var(--light);
+        transition: transform 0.2s ease, filter 0.2s ease;
+        margin-top: 4px;
+        animation: holoLayerPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
     }
 
         .login-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
         }
 
     .login-message {
-        padding: 12px;
+        padding: 11px 14px;
         margin-bottom: 20px;
-        border-radius: 9px;
-        background: rgba(239, 68, 68, 0.2);
-        border: 1px solid #f87171;
-        color: #fca5a5;
+        border-radius: 10px;
+        background: #fee2e2;
+        border: 1px solid #fca5a5;
+        color: #b91c1c;
         font-size: 13px;
+        font-weight: 600;
         text-align: center;
     }
 
     .login-footer {
         text-align: center;
-        margin-top: 28px;
-        color: #64748b;
+        margin-top: 26px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(197, 206, 219, 0.55);
+        color: var(--text-muted);
         font-size: 12px;
+        animation: holoLayerPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
     }
 
-    @@keyframes appear {
-        from {
+    @@keyframes holoProject3D {
+        0% {
             opacity: 0;
-            transform: translateY(30px);
+            transform: perspective(1400px) rotateX(32deg) rotateY(-10deg) translateY(50px) translateZ(-140px) scaleY(0.68);
+            filter: brightness(1.3) blur(4px);
         }
 
-        to {
+        58% {
             opacity: 1;
-            transform: translateY(0);
+            transform: perspective(1400px) rotateX(-4deg) rotateY(2deg) translateY(-6px) translateZ(18px) scaleY(1.01);
+            filter: brightness(1.06) blur(0);
+        }
+
+        100% {
+            opacity: 1;
+            transform: perspective(1400px) rotateX(0deg) rotateY(0deg) translateY(0) translateZ(0) scaleY(1);
+            filter: brightness(1) blur(0);
         }
     }
 
-    .forgot-password {
-        display: block;
-        text-align: right;
-        margin-top: -10px;
-        margin-bottom: 18px;
-        font-size: 13px;
-    }
-
-        .forgot-password a {
-            color: #60a5fa;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s ease;
+    @@keyframes holoScanBeam {
+        0% {
+            top: -35%;
+            opacity: 0;
         }
 
-            .forgot-password a:hover {
-                color: #93c5fd;
-                text-decoration: underline;
-            }
+        25% {
+            opacity: 1;
+        }
+
+        100% {
+            top: 115%;
+            opacity: 0;
+        }
+    }
+
+    @@keyframes holoEdgeFlash {
+        0% {
+            opacity: 0.9;
+        }
+
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @@keyframes holoLayerPop {
+        0% {
+            opacity: 0;
+            transform: translateY(14px) translateZ(-20px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) translateZ(0);
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .login-card {
+            padding: 32px 24px;
+            border-radius: 20px;
+        }
+
+        .login-header h2 {
+            font-size: 23px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
 </style>
 
 <div class="login-page">
